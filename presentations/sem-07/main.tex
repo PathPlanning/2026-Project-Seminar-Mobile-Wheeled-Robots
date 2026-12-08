@@ -1,0 +1,745 @@
+%!TEX TS-program = xelatex
+
+% Официальный шаблон презентации НИУ ВШЭ в beamer (LaTeX)
+% Версия 2.0
+% Язык — русский
+
+\documentclass[aspectratio=169]{beamer}
+
+\newbool{russian}
+\booltrue{russian}
+\usepackage{HSE-theme/beamerthemeHSE}
+
+%%% Работа с русским языком и шрифтами
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[english,russian,shorthands=off]{babel}
+\usepackage[no-math]{fontspec}
+\usepackage{makecell}
+	\IfFontExistsTF{HSE Sans}
+		{\newcommand{\presentationfont}{HSE Sans}}
+		{\newcommand{\presentationfont}{Arial}}
+	\setsansfont{\presentationfont}
+	\setmonofont{Courier New}
+\usepackage[most]{tcolorbox}
+
+\usepackage{mathspec}
+	\setmathsfont(Digits,Latin,Greek)[Numbers={Lining,Proportional}]{\presentationfont}
+	\setmathrm[Numbers={Lining,Proportional}]{\presentationfont}
+\uselanguage{russian}
+\languagepath{russian}
+\deftranslation[to=russian]{Theorem}{Теорема}
+\deftranslation[to=russian]{Definition}{Определение}
+\deftranslation[to=russian]{Definitions}{Определения}
+\deftranslation[to=russian]{Corollary}{Следствие}
+\deftranslation[to=russian]{Fact}{Факт}
+\deftranslation[to=russian]{Example}{Пример}
+\deftranslation[to=russian]{Examples}{Примеры}
+
+\usepackage{booktabs}
+\usepackage{array}
+\graphicspath{{images/}}
+
+
+\newcommand{\term}[1]{{\textcolor{HSEblue}{#1}}}
+\newcommand{\cmd}[1]{\textcolor{HSEblue}{\texttt{#1}}}
+\lstset{
+    basicstyle=\color{HSEblue}\ttfamily\small,
+    numbers=left,
+    numberstyle=\color{HSEblue}\ttfamily\scriptsize,
+    frame=single,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    breaklines=true,
+    rulecolor=\color{HSEblue},
+}
+
+
+%% Информация об авторе и выступлении
+
+\title[Мобильные колесные роботы]{Алгоритмы планирования и следования траектории}
+\subtitle{Проектный семинар <<Мобильные колесные роботы>>}
+\author[Команда курса]{Дергачев Степан  Алексеевич, \texttt{\href{mailto:sadergachev@hse.ru}{sadergachev@hse.ru}} \\ Муравьев Кирилл Федорович, \texttt{\href{mailto:kmuravev@hse.ru}{kmuravev@hse.ru}}}
+\institute{Факультет компьютерных наук НИУ ВШЭ}
+\date{10 декабря 2026}
+
+
+% Отключаем активные кавычки babel для совместимости с mathspec.
+\AtBeginDocument{\shorthandoff{"}}
+% Убираем лишний пробел после полноширинного блока номера страницы.
+% Внешний вид и файл темы HSE остаются прежними.
+\makeatletter
+\patchcmd{\beamer@@tmpl@footline}{\end{beamercolorbox} }{\end{beamercolorbox}}{}{}
+\makeatother
+\begin{document}
+\frame[plain]{\titlepage}
+
+\section{Задача навигации}
+
+\begin{frame}{Задача автономной навигации}
+\begin{columns}[c,onlytextwidth]
+\column{.55\textwidth}
+\begin{itemize}
+\item Робот должен переместиться из начального состояния $s = (p_{x,s},p_{y,s}, \theta_s)$ в заданное целевое $g = (p_{x,g},p_{y,g}, \theta_g)$, избегая столкновений с препятствиями.
+\end{itemize}
+\column{.41\textwidth}
+\centering
+\vfill
+\includegraphics[width=\linewidth]{hehe.png}
+\vfill
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{Классификация подходов (по принципу работы)}
+\begin{itemize}
+  \item \term{Классические методы (classical / model-based)} — строят движение с помощью явно заданных алгоритмов, моделей и критериев.
+  \item \term{Методы на основе машинного обучения (learning-based)} — существенная часть правил планирования получается при обучении, из данных или опыта.
+  \item \term{Гибридные методы (hybrid / learning-augmented)} — сочетают классический планировщик с обучаемым компонентом.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Классификация подходов (по декомпозиции)}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Иерархическое планирование}
+\begin{itemize}
+  \item Задача разделена на уровни
+  \item Глобальный уровень строит маршрут к цели
+  \item Локальный уровень выбирает допустимое движение для следования маршрута
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Единое (end-to-end) планирование}
+\begin{itemize}
+  \item Один модуль получает наблюдения и цель
+  \item На выходе сразу формирует управление или траекторию
+  \item Зачастную строится на обучаемых подходах
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Глобальное планирование}
+\begin{columns}[c,onlytextwidth]
+\small
+\column{.8\textwidth}
+\begin{block}{Цели:}
+  \begin{itemize}
+    \item Найти глобальный маршрут
+    \item Проверить достижимость
+  \end{itemize}
+\end{block}
+\begin{block}{Особенности:}
+  \begin{itemize}
+    \item Большой горизонт планирования
+    \item Низкая (относительно) частота запуска
+    \item Геометрический путь (без управлений)
+    \item (Обычно) не учитывает форму робота и его кино-динамические ограничения
+  \end{itemize}
+\end{block}
+\column{.2\textwidth}
+\centering
+\includegraphics[width=0.9\textwidth]{glob_plan_solution.pdf}
+\end{columns}
+\end{frame}
+
+\section{Глобальное планирование}
+
+\begin{frame}{Классификация глобальных подходов}
+\renewcommand{\arraystretch}{1.2}
+\begin{columns}[c,onlytextwidth]
+\column{.6\textwidth}
+\small
+\begin{itemize}
+  \item \term{Поиск пути на графе} -- можно представить
+пространство или множество допустимых
+состояний графом и найти последовательность
+переходов (Dijkstra, A* и т.д.)
+  \item \term{Методы на основе семплирования} -- генерация
+случайных состояний и объединение их
+допустимыми траекториями (PRM, RRT, RRT*)
+  \item \term{Методы на основе оптимизации} -- формулировка
+задачи планирования, как задачи оптимизации с
+ограничениями
+  \item \term{Методы на основе обучения / гибридные} -- модель предлагает
+траекторию, последовательность действий или
+помогает классическому алгоритму эффективнее
+строить траекторию
+\end{itemize}
+\column{.35\textwidth}
+\centering
+\includegraphics[width=\textwidth]{glob_plan_approaches.pdf}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Поиск пути на графе}
+\begin{columns}[T,onlytextwidth]
+\column{.7\textwidth}
+\begin{itemize}
+  \item Пространство представляется в виде графа $G = (V, E)$
+  \item Вершины графа $V$ - допустмимые позиции/состояния робота, ребра $E \subseteq V \times V$ задают возможные переходы. Каждому ребру приписывается стоимость перехода.
+  \item Задача: найти путь на графе от начальной вершины к целевой (обычно с минимальной суммарной стоимостью).
+  \item Примеры: графы видимости и сетки (grid, он же occupancy grid).
+\end{itemize}
+\column{.3\textwidth}
+\centering
+\includegraphics[width=0.6\linewidth]{glob_plan_graph.pdf}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Алгоритм Дейкстры и A*}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Алгоритм Дейкстры}
+\begin{itemize}
+  \item Последовательно рассматривает вершины, начиная с начальной, сохраняя для каждой ее соседей в очереди
+  \item Порядок в очереди зависит от расстояния вершины от начальной, не использует оценку расстояния до цели
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Алгоритм A*}
+\begin{itemize}
+  \item Направляет поиск к цели и обычно рассматривает меньше узлов
+  \item Порядок в очереди зависит от суммы: $g(v)+h(v)$
+  \item $g(v)$ -- расстояние от начальной вершины до $v$, $h(n)$ -- оценка расстояния до от $v$ до цели (эвристика)
+\end{itemize}
+\end{block}
+\end{columns}
+\begin{itemize}
+  \item Гарантируют оптимальный путь при неотрицательных весах (A* при допустимых эвристиках)
+  \item При использовании на сетках образуют ломанные пути из коротких отрезков
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Сглаживание и Any-angle поиск}
+\begin{columns}[T,onlytextwidth]
+\column{.7\textwidth}
+\begin{block}{Постобработка пути}
+\begin{itemize}
+  \item Не меняет сам дискретный поиск
+  \item Удаление лишних точек с проверкой столкновений
+  \item Пример: A* with Post-Smoothed Paths (A* PS)
+
+\end{itemize}
+\end{block}
+\begin{block}{Any-angle}
+\begin{itemize}
+  \item Изменяется процесс поиска
+  \item Путь может идти под любым углом, "срезая" сеточные повороты
+  \item Примеры: Theta*, ANYA
+\end{itemize}
+\end{block}
+\column{.3\textwidth}
+\centering
+\includegraphics[width=0.6\linewidth]{glob_plan_any_angle.pdf}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Anytime поиск и поиск с динамическими препятствиями}
+  \small
+  \begin{block}{Anytime}
+\begin{itemize}
+  \item Может потребоваться, чтобы поиск проходил за заданный лимит времени.
+  \item Anytime-алгоритмы быстро возвращают первое допустимое решение.
+  \item Затем, пока есть время, решение итеративно улучшается.
+  \item Пример: ARA* (Anytime Repairing A*)
+\end{itemize}
+\end{block}
+\begin{block}{Динамическая среда}
+\begin{itemize}
+  \item При изменении карты перезапуск поиска с нуля может быть дорогим.
+  \item Можно переиспользовать результаты предыдущего поиска и обновляет только затронутые области.
+  \item Подходит для сред, где препятствия обнаруживаются по мере движения.
+  \item Примеры: D* (Dynamic A*), D* Lite
+\end{itemize}
+\end{block}
+\end{frame}
+
+
+\begin{frame}{Учет кинематических ограничений}
+\vspace{15pt}
+\begin{itemize}
+  \large
+    \item Геометрический путь на сетке может быть невыполним для робота.
+\end{itemize}
+\vspace{5pt}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.32\textwidth}
+\begin{block}{Семплирование}
+\begin{itemize}
+  \item Случайные состояния соединяются с деревом допустимыми траекториями.
+  \item Примеры: RRT, RRT*
+\end{itemize}
+\centering
+\includegraphics[width=0.5\linewidth]{rrt.png}
+\end{block}
+\column{.32\textwidth}
+\begin{block}{State Lattice}
+\begin{itemize}
+  \item Граф строится как решетка, ребра -- заранее рассчитанные примитивы движения.
+  \item Пример: State Lattice A*
+\end{itemize}
+\centering
+\includegraphics[width=0.5\linewidth]{state_lattice.png}
+\end{block}
+\column{.32\textwidth}
+\begin{block}{Hybrid Search}
+\begin{itemize}
+  \item Граф генерируется динамически, ребра -- примитивы движения, не привязаны к сетке.
+  \item Пример: Hybrid A*
+\end{itemize}
+\centering
+\includegraphics[width=0.9\linewidth]{hybrid_astar.png}
+\end{block}
+\end{columns}
+\end{frame}
+
+\section{Глобальные планировщики в Nav2}
+
+\begin{frame}{Глобальные планировщики в Nav2}
+\begin{itemize}
+  \item В Nav2 глобальный планировщик реализуется как плагин \term{planner server}.
+  \item Вход: текущая поза, цель, глобальная карта стоимости.
+  \item Выход: путь (\cmd{nav\_msgs/Path}) для локального контроллера.
+  \item В документации Nav2 для Jazzy описаны плагины NavFn, Smac Planner и Theta Star.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{NavFn Planner}
+\small
+\begin{itemize}
+  \item Пакет: \cmd{nav2\_navfn\_planner}, плагин \cmd{nav2\_navfn\_planner::NavfnPlanner}.
+  \item У цели задается потенциал 0; Dijkstra или A* распространяет значения по costmap с учетом стоимости прохода.
+  \item От стартовой клетки путь извлекается движением по убыванию потенциала к цели.
+  \item Более высокая стоимость клеток у препятствий отводит путь от них.
+  \item Плюсы: простой и надежный базовый вариант для сетки.
+  \item Минусы: путь сеточный, без явного учета кинематики; обычно требуется сглаживание/локальный контроллер.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Theta Star Planner}
+\begin{itemize}
+  \item Пакет: \cmd{nav2\_theta\_star\_planner}, плагин \cmd{nav2\_theta\_star\_planner::ThetaStarPlanner}.
+  \item Основан на Theta* -- any-angle варианте A*.
+  \item Стремится получать более прямые пути, используя проверку видимости между узлами.
+  \item Плюсы: меньше <<лесенок>> на сетке, путь ближе к геометрически короткому.
+  \item Минусы: по-прежнему геометрический планировщик без полного учета кинодинамики.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Smac Planner: варианты}
+\small
+\begin{itemize}
+  \item Пакет: \cmd{nav2\_smac\_planner}, семейство планировщиков на основе поиска.
+  \item \term{SmacPlanner2D}: 2D A* по сетке costmap для круглых роботов.
+  \item \term{SmacPlannerHybrid}: Hybrid-A* в SE2 с Dubin/Reeds-Shepp моделями.
+  \item \term{SmacPlannerLattice}: state lattice с настраиваемыми motion primitives.
+  \item Плюсы: выбор под тип робота; Hybrid/Lattice дают кинематически выполнимый путь.
+  \item Минусы: больше параметров и вычислительная стоимость, чем у простого A*.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Smac Planner: выбор варианта}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}m{0.29\textwidth}>{\raggedright\arraybackslash}m{0.59\textwidth}}
+\toprule
+\term{Вариант} & \term{Когда подходит} \\
+\midrule
+SmacPlanner2D & Робот можно приближенно считать круглым; поиск по 2D costmap \\
+SmacPlannerHybrid & Важно учитывать ориентацию и кинематику, например для автомобиля \\
+SmacPlannerLattice & Нужны пользовательские примитивы движения для модели робота \\
+\bottomrule
+\end{tabular}
+\vfill
+\begin{itemize}
+  \item Во всех вариантах A* ищет путь по своему представлению состояния и допустимых переходов.
+\end{itemize}
+\end{frame}
+
+\section{Локальное планирование}
+
+\begin{frame}{Локальное планирование}
+\begin{columns}[c,onlytextwidth]
+\small
+\column{.59\textwidth}
+\begin{block}{Цели}
+  \begin{itemize}
+    \item Выбрать управление для следования пути
+    \item Избежать локальных столкновений
+  \end{itemize}
+\end{block}
+\begin{block}{Особенности}
+  \begin{itemize}
+    \item Малый горизонт планирования
+    \item Высокая частота запуска
+    \item Выход: команда скорости или последовательность команд
+    \item Может учитывать форму робота и его ограничения
+  \end{itemize}
+\end{block}
+\column{.40\textwidth}
+\centering
+\includegraphics[width=\linewidth]{dwa.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Путь и траектория}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Путь}
+Геометрическая последовательность поз. В Nav2 глобальный план обычно передается как \cmd{nav\_msgs/Path}.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Траектория}
+Движение с временной привязкой: позы и соответствующие моменты времени или управления.
+\end{block}
+\end{columns}
+\vfill
+\begin{itemize}
+  \item Контроллер строит краткосрочное движение, чтобы следовать пути и исполнять команды с учетом ограничений.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Задачи локального планировщика}
+\begin{itemize}
+  \item Следование глобальному пути или локальной цели.
+  \item Учет статических препятствий на локальной карте стоимости.
+  \item Учет динамических препятствий (при наличии их наблюдения/модели).
+  \item Учет кинематических и динамических ограничений робота.
+  \item Учет неопределенности состояния, наблюдений и исполнения команд.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Классификация локальных подходов}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}m{0.33\textwidth}>{\raggedright\arraybackslash}m{0.58\textwidth}}
+\toprule
+\term{Группа} & \term{Примеры} \\
+\midrule
+Классические / геометрические & PID, LQR, Pure Pursuit \\
+Реактивное избегание & VO, VFH, DWA, APF \\
+Оптимизационные & TEB, MPC, MPPI \\
+Обучение & Reinforcement Learning, Imitation Learning \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Классические подходы ТАУ}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{PID}
+\begin{itemize}
+  \item Управление по ошибке: пропорциональная, интегральная, дифференциальная составляющие
+  \item Прост в реализации
+  \item Требует настройки коэффициентов
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{LQR}
+\begin{itemize}
+  \item Оптимальный линейный регулятор для линейной модели
+  \item Минимизирует квадратичный критерий качества
+  \item Требует модель системы и выбор матриц весов
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Геометрические методы: Pure Pursuit}
+\begin{columns}[T,onlytextwidth]
+\column{.57\textwidth}
+\begin{itemize}
+  \item Выбирается точка на пути на расстоянии \term{lookahead} от робота.
+  \item По геометрии дуги вычисляется кривизна/угловая скорость для движения к этой точке.
+  \item Хорошо работает как простой трекер пути.
+  \item Ограничение: базовый вариант слабо учитывает препятствия и динамические ограничения.
+\end{itemize}
+\column{.39\textwidth}
+\centering
+\includegraphics[width=\linewidth]{rpp_lookahead.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Геометрические методы с избеганием столкновений}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Velocity Obstacle (VO)}
+\begin{itemize}
+  \item В пространстве скоростей выделяются скорости, ведущие к столкновению
+  \item Выбирается допустимая скорость вне опасной области
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Vector Field Histogram (VFH)}
+\begin{itemize}
+  \item По локальной карте строится гистограмма направлений
+  \item Выбирается проходное направление, близкое к цели
+\end{itemize}
+\end{block}
+\end{columns}
+\vfill
+\vfill
+\begin{itemize}
+  \item VO особенно полезен при моделировании относительного движения робота и подвижных препятствий.
+  \item VFH строит гистограмму свободных направлений по дальномерным измерениям.
+  \item Оба метода зависят от качества оценки препятствий и выбора безопасного направления.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Dynamic Window Approach (DWA)}
+\small
+\begin{itemize}
+  \item Кандидаты $(v,\omega)$ ограничиваются пересечением трех областей:
+  \begin{itemize}
+    \small
+    \item $V_s$: пределы скоростей робота;
+    \item $V_d$: скорости, достижимые за интервал управления с учетом ускорений;
+    \item $V_a$: скорости, позволяющие затормозить до препятствия.
+  \end{itemize}
+  \item Для допустимых скоростей прогнозируются короткие дуги движения.
+  \item Критерий выбирает дугу с учетом цели, свободного пространства и скорости.
+\end{itemize}
+\begin{block}{Динамическое окно}
+Допустимое множество команд: $V_r = V_s \cap V_d \cap V_a$.
+\end{block}
+\end{frame}
+
+\begin{frame}{Искусственные потенциальные поля (APF)}
+\begin{itemize}
+  \item Цель создает <<притягивающее>> поле, препятствия -- <<отталкивающее>>.
+  \item Потенциалы складываются; управление направляется по отрицательному градиенту суммарного потенциала.
+  \item Плюс: простая идея и локальная реактивность.
+  \item Минусы: локальные минимумы, колебания, проблемы в узких проходах.
+\end{itemize}
+\end{frame}
+
+\section{Оптимизационные методы}
+
+\begin{frame}{Оптимизационные методы: TEB}
+\begin{itemize}
+  \item Траектория представляется как последовательность поз во времени (timed elastic band).
+  \item Качество траектории задается целевой функцией: время, гладкость, расстояние до препятствий, ограничения.
+  \item Оптимизатор меняет позы и интервалы времени между ними, улучшая стоимость при ограничениях движения.
+  \item Плюс: явный учет ограничений. Минус: чувствительность к параметрам и локальным минимумам.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Model Predictive Control (MPC): принцип}
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{itemize}
+  \item На каждом шаге решается задача оптимизации на конечном горизонте.
+  \item Используется модель движения робота для прогноза будущих состояний.
+  \item Исполняется только первая часть найденного управления.
+  \item На следующем шаге задача решается заново с новым состоянием (receding horizon).
+\end{itemize}
+\column{.40\textwidth}
+\centering
+\includegraphics[width=\linewidth]{mpc_scheme.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{MPC: варианты}
+\begin{columns}[T,onlytextwidth]
+\column{.32\textwidth}
+\begin{block}{Линейный MPC}
+\begin{itemize}
+  \item Линейная модель и обычно квадратичный критерий
+  \item Проще вычислительно
+\end{itemize}
+\end{block}
+\column{.32\textwidth}
+\begin{block}{Нелинейный MPC}
+\begin{itemize}
+  \item Нелинейная модель и/или ограничения
+  \item Позволяет описывать нелинейную динамику; оптимизация обычно сложнее
+\end{itemize}
+\end{block}
+\column{.32\textwidth}
+\begin{block}{Стохастический}
+\begin{itemize}
+  \item Учитывает шум и неопределенность
+  \item Пример: MPPI
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{MPPI: идея}
+\begin{itemize}
+  \item MPPI (Model Predictive Path Integral) сочетает MPC и стохастическую оптимизацию.
+  \item Вместо градиентного решения задачи оптимизации генерируется много возмущенных последовательностей управлений.
+  \item Для каждой последовательности моделируется траектория и считается стоимость.
+  \item Низкая стоимость дает больший вес; веса корректируют предыдущую последовательность управлений.
+  \item Исполняется первый шаг обновленного плана, затем расчет повторяется с новым состоянием.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{MPPI: решаемая задача}
+\small
+\begin{itemize}
+  \item Дискретная стохастическая модель: $x_{t+1}=f(x_t, v_t)$, где $v_t$ -- зашумленное управление.
+  \item Ищется последовательность управлений, минимизирующая ожидаемую стоимость.
+  \item Стоимость траектории обычно включает:
+  \begin{itemize}
+    \small
+    \item стоимость состояний $q(x)$ (препятствия, отклонение от пути, цель);
+    \item терминальную стоимость $\phi(x_T)$;
+    \item штраф за управляющие воздействия (control cost).
+  \end{itemize}
+  \item Пример весов для стоимости $S_k$:
+  \[w_k = \frac{\exp(-(S_k-S_{\min})/\lambda)}{\sum_j \exp(-(S_j-S_{\min})/\lambda)}.\]
+  \item Большая $\lambda$ делает веса более равномерными; малая сильнее выделяет траектории с низкой стоимостью.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{MPPI: схема алгоритма}
+\begin{enumerate}
+  \item Взять начальную последовательность управлений длиной $T$.
+  \item Сгенерировать $K$ шумовых вариантов управления.
+  \item Проконтролировать каждую последовательность через модель движения и получить $K$ траекторий.
+  \item Оценить стоимость траекторий и вычислить веса.
+  \item Добавить взвешенную поправку к предыдущему плану управлений.
+  \item Применить первый шаг, сдвинуть горизонт, повторить.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{MPPI: стоимость, параметры и свойства}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Параметры}
+\begin{itemize}
+  \item $K$ -- число семплов за итерацию
+  \item $N$ -- число шагов прогноза
+  \item Горизонт: \cmd{time\_steps} $\times$ \cmd{model\_dt}
+  \item $\lambda$ -- temperature
+  \item шум управления, модель движения
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Свойства}
+\begin{itemize}
+  \item Работает с нелинейными моделями и сложной стоимостью
+  \item Удобен для параллельных вычислений
+  \item Требует подбора параметров и вычислительных ресурсов
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Методы на основе обучения}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Reinforcement Learning}
+\begin{itemize}
+  \item Политика обучается через взаимодействие со средой
+  \item Оптимизирует накопленную награду
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Imitation Learning}
+\begin{itemize}
+  \item Политика обучается по демонстрациям эксперта
+  \item Качество зависит от данных и покрытия ситуаций
+\end{itemize}
+\end{block}
+\end{columns}
+\vfill
+\begin{itemize}
+  \item На практике часто комбинируются с классическими ограничениями и проверками безопасности.
+\end{itemize}
+\end{frame}
+
+\section{Контроллеры в Nav2}
+
+\begin{frame}{Локальные контроллеры в Nav2}
+\begin{itemize}
+  \item В Nav2 локальный планировщик реализуется как плагин \term{controller server}.
+  \item Вход: глобальный путь, текущая поза и скорость, локальная costmap.
+  \item Выход: команда скорости; в Jazzy по умолчанию используется \cmd{geometry\_msgs/Twist}.
+  \item В документации Nav2 для Jazzy описаны, в частности, Regulated Pure Pursuit, DWB и MPPI.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Regulated Pure Pursuit}
+\begin{itemize}
+  \item Пакет: \cmd{nav2\_regulated\_pure\_pursuit\_controller}.
+  \item Плагин: \cmd{nav2\_regulated\_pure\_pursuit\_controller\allowbreak::RegulatedPurePursuitController}.
+  \item Развивает Pure Pursuit: регулирует скорость с учетом кривизны, расстояния до препятствий и близости к цели.
+  \item Плюсы: простой и быстрый трекер с регулированием скорости.
+  \item Ограничение: следует заданному пути и сам по себе не объезжает динамические препятствия.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{DWB Controller}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{itemize}
+  \item Пакет: \cmd{nav2\_dwb\_controller}, плагин \cmd{dwb\_core::DWBLocalPlanner}.
+  \item Основан на идее Dynamic Window Approach: выбирает допустимую команду скорости на коротком горизонте.
+  \item Оценивает кандидаты через набор critics (траектория, препятствия, цель, прогресс и др.).
+  \item Плюсы: модульная структура, учет динамического окна и локальных препятствий.
+  \item Минусы: качество зависит от набора critics и параметров; горизонт локальный.
+\end{itemize}
+\column{.40\textwidth}
+\centering
+\includegraphics[width=\linewidth]{dwa.png}
+\end{columns}
+\end{frame}
+
+\begin{frame}{MPPI Controller в Nav2}
+\begin{itemize}
+  \item Пакет: \cmd{nav2\_mppi\_controller}, плагин \cmd{nav2\_mppi\_controller::MPPIController}.
+  \item Семплирует множество управляющих последовательностей и оценивает траектории по critics.
+  \item Критерий следования поощряет продвижение по пути; критерий препятствий штрафует опасные траектории. Их веса задают компромисс.
+  \item Поддерживает модели движения (например, DiffDrive, Omni, Ackermann -- согласно документации).
+  \item Плюсы: гибкая функция стоимости, учет модели движения, параллельные вычисления.
+  \item Минусы: вычислительно затратнее, требует аккуратной настройки.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{MPPI в Nav2: critics и параметры}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.52\textwidth}
+\begin{block}{Примеры critics}
+\begin{itemize}
+  \item Ограничения и цель (Constraint, GoalCritic, GoalAngle)
+  \item Следование пути (PathAlign, PathAngle, PathFollow)
+  \item Препятствия и поведение (Obstacles/Cost, PreferForward, Twirling)
+\end{itemize}
+\end{block}
+\column{.44\textwidth}
+\begin{block}{Основные параметры}
+\begin{itemize}
+  \item \cmd{motion\_model}
+  \item \cmd{batch\_size}, \cmd{time\_steps}
+  \item \cmd{model\_dt}, \cmd{iteration\_count}
+  \item \cmd{temperature}, шум управления, пределы скоростей
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+
+\begin{frame}{Полезные материалы}
+\begin{itemize}
+  \item Документация Nav2 (Jazzy): \url{https://docs.nav2.org/}
+  \item Плагины планировщиков и контроллеров Nav2: \url{https://docs.nav2.org/plugins/index.html}
+  \item S. M. LaValle, \emph{Planning Algorithms}, 2006.
+  \item D. Fox, W. Burgard, S. Thrun, ``The Dynamic Window Approach to Collision Avoidance'', 1997.
+  \item G. Williams et al., ``Information-Theoretic MPC for Model-Based Reinforcement Learning'', 2017.
+\end{itemize}
+\end{frame}
+
+\end{document}
+
