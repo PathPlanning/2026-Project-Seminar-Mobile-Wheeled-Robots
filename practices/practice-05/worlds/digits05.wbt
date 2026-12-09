@@ -1,0 +1,57 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "../protos/TurtleBot3Burger.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/develop/projects/devices/robotis/protos/RobotisLds01.proto"
+EXTERNPROTO "../protos/SecondDigit.proto"
+EXTERNPROTO "../protos/FirstDigit.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.35425721168822016 -0.028602253366346798 0.9347105108370478 3.2922500560313583
+  position 0.8982024549777667 0.3495979434095754 1.0871973954384881
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+
+RectangleArena {
+  translation 0.0 0.0 0.0
+  floorSize 7 7
+  wallThickness 0.03
+  wallHeight 0.5
+  floorTileSize 0.7 0.7
+}
+
+DEF TURTLEBOT TurtleBot3Burger {
+  translation 0 -2.4 0
+  encoderNoise 0.0
+  controller "<extern>"
+  controllerArgs [
+    ""
+  ]
+  extensionSlot [
+    Solid {
+      name "imu_link"
+    }
+    GPS {
+    }
+    InertialUnit {
+      name "inertial_unit"
+    }
+    RobotisLds01 {
+    }
+  ]
+}
+FirstDigit { translation -1 -1.25 0.25 name "0"}
+SecondDigit { translation 1 -1.25 0.25 name "5"}
+
+Robot {
+  name "ground_truth_supervisor"
+  controller "<extern>"
+  supervisor TRUE
+}
