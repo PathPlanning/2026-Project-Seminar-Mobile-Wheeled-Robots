@@ -1,0 +1,479 @@
+[INFO] [launch]: All log files can be found below /home/nocha/.ros/log/2026-12-24-01-46-15-343208-nocha-QEMU-Virtual-Machine-2484
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [webots_tcp_client-1]: process started with pid [2493]
+[INFO] [robot_state_publisher-2]: process started with pid [2494]
+[INFO] [static_transform_publisher-3]: process started with pid [2495]
+[INFO] [webots_controller_ground_truth_supervisor-4]: process started with pid [2496]
+[INFO] [webots_controller_TurtleBot3Burger-5]: process started with pid [2497]
+[INFO] [map_server-6]: process started with pid [2498]
+[INFO] [amcl-7]: process started with pid [2499]
+[INFO] [lifecycle_manager-8]: process started with pid [2500]
+[INFO] [controller_server-9]: process started with pid [2501]
+[INFO] [planner_server-10]: process started with pid [2502]
+[INFO] [behavior_server-11]: process started with pid [2503]
+[INFO] [bt_navigator-12]: process started with pid [2504]
+[INFO] [rviz2-13]: process started with pid [2505]
+[static_transform_publisher-3] [WARN] [1798076775.537960143] []: Old-style arguments are deprecated; see --help for new-style arguments
+[static_transform_publisher-3] [INFO] [1798076775.571759544] [static_transform_publisher_awoYzTD8BDy1yB7a]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'base_link' to 'base_footprint'
+[controller_server-9] [INFO] [1798076775.597284336] [controller_server]: 
+[controller_server-9] 	controller_server lifecycle node launched. 
+[controller_server-9] 	Waiting on external lifecycle transitions to activate
+[controller_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-9] [INFO] [1798076775.605904073] [controller_server]: Creating controller server
+[controller_server-9] [INFO] [1798076775.615359400] [local_costmap.local_costmap]: 
+[controller_server-9] 	local_costmap lifecycle node launched. 
+[controller_server-9] 	Waiting on external lifecycle transitions to activate
+[controller_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-9] [INFO] [1798076775.617251540] [local_costmap.local_costmap]: Creating Costmap
+[robot_state_publisher-2] [INFO] [1798076775.623060004] [robot_state_publisher]: Robot initialized
+[bt_navigator-12] [INFO] [1798076775.685173637] [bt_navigator]: 
+[bt_navigator-12] 	bt_navigator lifecycle node launched. 
+[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1798076775.690748932] [bt_navigator]: Creating
+[map_server-6] [INFO] [1798076775.710732054] [map_server]: 
+[map_server-6] 	map_server lifecycle node launched. 
+[map_server-6] 	Waiting on external lifecycle transitions to activate
+[map_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-6] [INFO] [1798076775.710951014] [map_server]: Creating
+[behavior_server-11] [INFO] [1798076775.712840279] [behavior_server]: 
+[behavior_server-11] 	behavior_server lifecycle node launched. 
+[behavior_server-11] 	Waiting on external lifecycle transitions to activate
+[behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-8] [INFO] [1798076775.712981781] [lifecycle_manager_localization]: Creating
+[amcl-7] [INFO] [1798076775.730754967] [amcl]: 
+[amcl-7] 	amcl lifecycle node launched. 
+[amcl-7] 	Waiting on external lifecycle transitions to activate
+[amcl-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-7] [INFO] [1798076775.735279588] [amcl]: Creating
+[planner_server-10] [INFO] [1798076775.767253224] [planner_server]: 
+[planner_server-10] 	planner_server lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[rviz2-13] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-nocha'
+[planner_server-10] [INFO] [1798076775.774990620] [planner_server]: Creating
+[lifecycle_manager-8] [INFO] [1798076775.775676626] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-10] [INFO] [1798076775.787989685] [global_costmap.global_costmap]: 
+[planner_server-10] 	global_costmap lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1798076775.788900984] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-8] [INFO] [1798076775.797845266] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-8] [INFO] [1798076775.797898058] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-6] [INFO] [1798076775.798059684] [map_server]: Configuring
+[map_server-6] [INFO] [1798076775.798157268] [map_io]: Loading yaml file: /home/nocha/practices_ws/install/practice_06_nav2/share/practice_06_nav2/maps/digits_15.yaml
+[map_server-6] [INFO] [1798076775.798679064] [map_io]: resolution: 0.01
+[map_server-6] [INFO] [1798076775.798767940] [map_io]: origin[0]: -4.05
+[map_server-6] [INFO] [1798076775.798771606] [map_io]: origin[1]: -4.05
+[map_server-6] [INFO] [1798076775.798775481] [map_io]: origin[2]: 0
+[map_server-6] [INFO] [1798076775.798819690] [map_io]: free_thresh: 0.25
+[map_server-6] [INFO] [1798076775.798824440] [map_io]: occupied_thresh: 0.65
+[map_server-6] [INFO] [1798076775.798829149] [map_io]: mode: trinary
+[map_server-6] [INFO] [1798076775.798832899] [map_io]: negate: 0
+[map_server-6] [INFO] [1798076775.799373445] [map_io]: Loading image_file: /home/nocha/practices_ws/install/practice_06_nav2/share/practice_06_nav2/maps/digits_15.pgm
+[map_server-6] [INFO] [1798076775.834466898] [map_io]: Read map /home/nocha/practices_ws/install/practice_06_nav2/share/practice_06_nav2/maps/digits_15.pgm: 810 X 810 map @ 0.01 m/cell
+[lifecycle_manager-8] [INFO] [1798076775.846999750] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-7] [INFO] [1798076775.847356087] [amcl]: Configuring
+[amcl-7] [INFO] [1798076775.847673548] [amcl]: initTransforms
+[amcl-7] [INFO] [1798076775.866233699] [amcl]: initPubSub
+[amcl-7] [INFO] [1798076775.879890436] [amcl]: Subscribed to map topic.
+[lifecycle_manager-8] [INFO] [1798076775.888221129] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-6] [INFO] [1798076775.888461672] [map_server]: Activating
+[map_server-6] [INFO] [1798076775.890444314] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-7] [INFO] [1798076775.896160652] [amcl]: Received a 810 X 810 map @ 0.010 m/pix
+[lifecycle_manager-8] [INFO] [1798076776.001645972] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-8] [INFO] [1798076776.001691431] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-7] [INFO] [1798076776.002770606] [amcl]: Activating
+[amcl-7] [INFO] [1798076776.002825148] [amcl]: initialPoseReceived
+[amcl-7] [INFO] [1798076776.003039733] [amcl]: Setting pose (0.000000): 1.340 -0.150 1.571
+[amcl-7] [INFO] [1798076776.003835990] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1798076776.112580462] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-8] [INFO] [1798076776.112643087] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-8] [INFO] [1798076776.112657129] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[webots_controller_ground_truth_supervisor-4] The Webots simulation world is not yet ready, pending until loading is done...
+[webots_controller_TurtleBot3Burger-5] The Webots simulation world is not yet ready, pending until loading is done...
+[rviz2-13] [INFO] [1798076776.945998232] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-13] [INFO] [1798076776.946154191] [rviz2]: OpenGl version: 2.1 (GLSL 1.2)
+[rviz2-13] [INFO] [1798076777.000981473] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-13] [INFO] [1798076778.160588789] [rviz2]: Trying to create a map of size 810 x 810 using 1 swatches
+[rviz2-13] [ERROR] [1798076778.173754564] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-13] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-13]  GLSL link result : 
+[rviz2-13] active samplers with a different type refer to the same texture image unit
+[robot_state_publisher-2] [INFO] [1798076780.444435358] [robot_state_publisher]: Robot initialized
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.516359280] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[webots_controller_TurtleBot3Burger-5] [WARN] [1798076780.516461447] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.523745132] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[webots_controller_TurtleBot3Burger-5] [WARN] [1798076780.523815174] [TurtleBot3Burger]: Desired controller update period (20ms / 50Hz) is different from the Webots timestep (32ms). Please adjust the `update_rate` parameter in the `controller_manager` or the `basicTimeStep` parameter in the Webots `WorldInfo` node.
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.534527887] [controller_manager]: Received robot description from topic.
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.534588179] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.541415735] [controller_manager]: Initialize hardware 'WebotsControl' 
+[webots_controller_TurtleBot3Burger-5] [WARN] [1798076780.541610945] [controller_manager.hardware_component.system.WebotsControl]: Executor is not available during hardware component initialization for 'WebotsControl'. Skipping node creation!
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.541670571] [controller_manager]: Successful initialization of hardware 'WebotsControl'
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.541884614] [controller_manager]: Activating component 'WebotsControl'.
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.541919156] [resource_manager]: 'configure' hardware 'WebotsControl' 
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.541931323] [resource_manager]: Successful 'configure' of hardware 'WebotsControl'
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.541937781] [resource_manager]: 'activate' hardware 'WebotsControl' 
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.541949740] [resource_manager]: Successful 'activate' of hardware 'WebotsControl'
+[webots_controller_TurtleBot3Burger-5] [WARN] [1798076780.541997907] [controller_manager]: Component 'WebotsControl' does not have read or write statistics initialized, skipping registration.
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076780.542005365] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.050051109] [plugin_node_example]:   - properties: {'parameterExample': 'someValue'}
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.051027617] [plugin_node_example]:   - robot name: TurtleBot3Burger
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.051705498] [plugin_node_example]:   - basic timestep: 32
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.052067293] [plugin_node_example]:   - is supervisor? False
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.054768190] [TurtleBot3Burger]: Controller successfully connected to robot in Webots simulation.
+[INFO] [spawner-14]: process started with pid [2702]
+[INFO] [spawner-15]: process started with pid [2703]
+[webots_controller_ground_truth_supervisor-4] [INFO] [1798076781.285368788] [ground_truth_supervisor]: Controller successfully connected to robot in Webots simulation.
+[spawner-14] [INFO] [1798076781.765883642] [spawner_diffdrive_controller]: Setting controller param "node_options_args" to "['-p', 'diffdrive_controller:wheel_separation_multiplier:=1.1']" for diffdrive_controller
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.767954492] [controller_manager]: Loading controller : 'diffdrive_controller' of type 'diff_drive_controller/DiffDriveController'
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.767984242] [controller_manager]: Loading controller 'diffdrive_controller'
+[webots_controller_TurtleBot3Burger-5] [WARN] [1798076781.774240252] [controller_manager]: The use of remapping arguments to the controller_manager node is deprecated. Please use the '--controller-ros-args' argument of the spawner to pass remapping arguments to the controller node.
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.774346920] [controller_manager]: Controller 'diffdrive_controller' node arguments: --ros-args -r /diffdrive_controller/cmd_vel:=/cmd_vel -r /diffdrive_controller/odom:=/odom -p use_sim_time:=true -p set_robot_state_publisher:=True --params-file /opt/ros/jazzy/share/webots_ros2_turtlebot/resource/ros2control.yml --param use_sim_time:=true --ros-args -p diffdrive_controller:wheel_separation_multiplier:=1.1 
+[spawner-14] [INFO] [1798076781.845133375] [spawner_diffdrive_controller]: Loaded diffdrive_controller
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.847923689] [controller_manager]: Configuring controller: 'diffdrive_controller'
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.879001361] [controller_manager]: Activating controllers: [ diffdrive_controller ]
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076781.903629979] [controller_manager]: Successfully switched controllers!
+[spawner-14] [INFO] [1798076781.938210762] [spawner_diffdrive_controller]: Configured and activated diffdrive_controller
+[INFO] [spawner-14]: process has finished cleanly [pid 2702]
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076782.304037053] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076782.304069470] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[webots_controller_TurtleBot3Burger-5] [WARN] [1798076782.308925635] [controller_manager]: The use of remapping arguments to the controller_manager node is deprecated. Please use the '--controller-ros-args' argument of the spawner to pass remapping arguments to the controller node.
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076782.309021469] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args -r /diffdrive_controller/cmd_vel:=/cmd_vel -r /diffdrive_controller/odom:=/odom -p use_sim_time:=true -p set_robot_state_publisher:=True --params-file /opt/ros/jazzy/share/webots_ros2_turtlebot/resource/ros2control.yml --param use_sim_time:=true 
+[spawner-15] [INFO] [1798076782.383073368] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[webots_controller_TurtleBot3Burger-5] [WARN] [1798076782.389350294] [diffdrive_controller]: Velocity command timed out. Braking.
+[amcl-7] [INFO] [1798076782.391521187] [amcl]: createLaserObject
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076782.397844114] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076782.398044865] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076782.434660249] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[webots_controller_TurtleBot3Burger-5] [INFO] [1798076782.457884189] [controller_manager]: Successfully switched controllers!
+[spawner-15] [INFO] [1798076782.492412597] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[INFO] [spawner-15]: process has finished cleanly [pid 2703]
+[INFO] [lifecycle_manager-16]: process started with pid [2736]
+[lifecycle_manager-16] [INFO] [1798076783.596570236] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-16] [INFO] [1798076783.607998913] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-16] [INFO] [1798076783.621445732] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-16] [INFO] [1798076783.621559608] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-9] [INFO] [1798076783.621886360] [controller_server]: Configuring controller interface
+[controller_server-9] [INFO] [1798076783.622239947] [controller_server]: getting progress checker plugins..
+[controller_server-9] [INFO] [1798076783.622733867] [controller_server]: getting goal checker plugins..
+[controller_server-9] [INFO] [1798076783.623244121] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-9] [INFO] [1798076783.623319289] [local_costmap.local_costmap]: Configuring
+[controller_server-9] [INFO] [1798076783.638184952] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-9] [INFO] [1798076783.648302244] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-9] [INFO] [1798076783.652259818] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-9] [INFO] [1798076783.652298735] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-9] [INFO] [1798076783.654618796] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-9] [INFO] [1798076783.690823342] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-9] [INFO] [1798076783.691612849] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-9] [INFO] [1798076783.692022852] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-9] [INFO] [1798076783.694773000] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[controller_server-9] [INFO] [1798076783.701295387] [controller_server]: Created controller : FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-9] [INFO] [1798076783.711942974] [controller_server]: Created internal controller for rotation shimming: FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-9] [INFO] [1798076783.716002424] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-9] [INFO] [1798076783.734765370] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-9] [INFO] [1798076783.736618301] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1798076783.736953596] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-9] [INFO] [1798076783.738232023] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1798076783.738616110] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-9] [INFO] [1798076783.739056613] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1798076783.739373449] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-9] [INFO] [1798076783.739750702] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1798076783.739812036] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-9] [INFO] [1798076783.740045580] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1798076783.740102747] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-9] [INFO] [1798076783.740192997] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1798076783.740355957] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-9] [INFO] [1798076783.740454458] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1798076783.740632834] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-16] [INFO] [1798076783.747427432] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-10] [INFO] [1798076783.748685775] [planner_server]: Configuring
+[planner_server-10] [INFO] [1798076783.748784485] [global_costmap.global_costmap]: Configuring
+[planner_server-10] [INFO] [1798076783.757622974] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-10] [INFO] [1798076783.767634348] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-10] [INFO] [1798076783.770280536] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-10] [INFO] [1798076783.770305453] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-10] [INFO] [1798076783.771955216] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-10] [INFO] [1798076783.793302183] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 810 X 810 at 0.010000 m/pix
+[planner_server-10] [INFO] [1798076783.794808487] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-10] [INFO] [1798076783.794962322] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1798076783.797165756] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-16] [INFO] [1798076783.814052520] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-11] [INFO] [1798076783.814769818] [behavior_server]: Configuring
+[behavior_server-11] [INFO] [1798076783.821114703] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-11] [INFO] [1798076783.824636815] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-11] [INFO] [1798076783.827216378] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-11] [INFO] [1798076783.830067401] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-11] [INFO] [1798076783.833573055] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-11] [INFO] [1798076783.840770406] [behavior_server]: Configuring spin
+[behavior_server-11] [INFO] [1798076783.848055716] [behavior_server]: Configuring backup
+[behavior_server-11] [INFO] [1798076783.858265674] [behavior_server]: Configuring drive_on_heading
+[behavior_server-11] [INFO] [1798076783.865130731] [behavior_server]: Configuring assisted_teleop
+[behavior_server-11] [INFO] [1798076783.873333131] [behavior_server]: Configuring wait
+[lifecycle_manager-16] [INFO] [1798076783.878118129] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1798076783.878677258] [bt_navigator]: Configuring
+[bt_navigator-12] [INFO] [1798076783.892457955] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-12] [INFO] [1798076783.979431210] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-16] [INFO] [1798076784.014374955] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-9] [INFO] [1798076784.015028085] [controller_server]: Activating
+[controller_server-9] [INFO] [1798076784.015060419] [local_costmap.local_costmap]: Activating
+[controller_server-9] [INFO] [1798076784.015066836] [local_costmap.local_costmap]: Checking transform
+[controller_server-9] [INFO] [1798076784.015278546] [local_costmap.local_costmap]: start
+[controller_server-9] [INFO] [1798076784.218207878] [controller_server]: Activating controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-9] [INFO] [1798076784.218264337] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[rviz2-13] [INFO] [1798076784.238202125] [rviz2]: Trying to create a map of size 60 x 60 using 1 swatches
+[lifecycle_manager-16] [INFO] [1798076784.325343382] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-16] [INFO] [1798076784.325410549] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-10] [INFO] [1798076784.325734010] [planner_server]: Activating
+[planner_server-10] [INFO] [1798076784.325774552] [global_costmap.global_costmap]: Activating
+[planner_server-10] [INFO] [1798076784.325784552] [global_costmap.global_costmap]: Checking transform
+[planner_server-10] [INFO] [1798076784.325838178] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 2.976000 but the earliest data is at time 3.432000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-10] [INFO] [1798076784.826304202] [global_costmap.global_costmap]: start
+[rviz2-13] [INFO] [1798076784.847057956] [rviz2]: Trying to create a map of size 810 x 810 using 1 swatches
+[planner_server-10] [INFO] [1798076784.879913559] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1798076784.882092702] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1798076784.987007063] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-16] [INFO] [1798076784.987081438] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-11] [INFO] [1798076784.987466941] [behavior_server]: Activating
+[behavior_server-11] [INFO] [1798076784.987528567] [behavior_server]: Activating spin
+[behavior_server-11] [INFO] [1798076784.987537567] [behavior_server]: Activating backup
+[behavior_server-11] [INFO] [1798076784.987544775] [behavior_server]: Activating drive_on_heading
+[behavior_server-11] [INFO] [1798076784.987551567] [behavior_server]: Activating assisted_teleop
+[behavior_server-11] [INFO] [1798076784.987575317] [behavior_server]: Activating wait
+[behavior_server-11] [INFO] [1798076784.987585526] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1798076785.091916382] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-16] [INFO] [1798076785.091954758] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1798076785.092411928] [bt_navigator]: Activating
+[bt_navigator-12] [INFO] [1798076785.145856492] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[bt_navigator-12] [INFO] [1798076785.198692384] [bt_navigator]: Begin navigating from current location through 9 poses to (1.34, -0.60)
+[lifecycle_manager-16] [INFO] [1798076785.253811170] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-16] [INFO] [1798076785.253857170] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-16] [INFO] [1798076785.253865087] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-10] [WARN] [1798076785.264796927] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076785.283936417] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-9] [WARN] [1798076785.284013876] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+[controller_server-9] [WARN] [1798076785.284023502] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[planner_server-10] [WARN] [1798076786.362622443] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.4167 Hz
+[controller_server-9] [INFO] [1798076786.386760558] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076787.516211840] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.4167 Hz
+[controller_server-9] [INFO] [1798076787.590131239] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076788.611392178] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076788.694797739] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076789.786862183] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076790.853078250] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.4167 Hz
+[controller_server-9] [INFO] [1798076790.887594451] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076792.043249135] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.8125 Hz
+[controller_server-9] [INFO] [1798076792.091727660] [controller_server]: Passing new path to controller.
+[rviz2-13] [INFO] [1798076792.274465707] [rviz2]: Message Filter dropping message: frame 'LDS-01' at time 0.416 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-10] [WARN] [1798076793.145191424] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076793.186949560] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076794.248774107] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.4167 Hz
+[controller_server-9] [INFO] [1798076794.387126873] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076795.386229783] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076795.488774296] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076796.466851495] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076796.586742027] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076797.576131866] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076797.687100574] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076798.687260257] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076799.744694542] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076799.790699256] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076800.867397831] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.4167 Hz
+[controller_server-9] [INFO] [1798076800.987195781] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076801.985891465] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076802.100210953] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076803.076929334] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076803.186736286] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076804.180993442] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.4167 Hz
+[controller_server-9] [INFO] [1798076804.286804569] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076805.275126180] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076805.386745023] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076806.362412908] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076806.386715443] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076807.488859925] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076808.530003989] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076808.586768336] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076809.687843901] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076810.786742078] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076811.781732313] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076811.886720270] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076812.851136713] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076812.886773551] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076813.986800003] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076815.096647208] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076816.137960721] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.4167 Hz
+[controller_server-9] [INFO] [1798076816.186962546] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076817.241092587] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.4167 Hz
+[controller_server-9] [INFO] [1798076817.288680526] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076818.320196884] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076818.387433695] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076819.486850540] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076820.486810267] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076821.530873201] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076821.586882252] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076822.687290412] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076823.687655447] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076824.733791828] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076824.786713813] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076825.889054418] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076826.888726336] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076827.986819082] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076829.095115252] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076830.051455651] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076830.088010000] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076831.167901649] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076831.187786358] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076832.286755671] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076833.391080617] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076834.435187146] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.4167 Hz
+[controller_server-9] [INFO] [1798076834.486747580] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076835.521292740] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076835.586960418] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076836.587451796] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076836.686661756] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076837.696697720] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076838.787247698] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076839.786736997] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076840.886710480] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076841.886979794] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076842.987884335] [controller_server]: Passing new path to controller.
+[planner_server-10] [WARN] [1798076843.994298417] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz
+[controller_server-9] [INFO] [1798076844.087905916] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076845.089683004] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076846.187068947] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076847.186832318] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076848.286735582] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076849.386705309] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076850.389316675] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076851.486738390] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076852.486747866] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076853.586749819] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076854.586839887] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076855.686748682] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076856.689046818] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076857.787423608] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076858.786716518] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076859.887320794] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076860.886757547] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076861.987931669] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076862.986662923] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076864.087793971] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076865.086706067] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076866.086790678] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076867.186700810] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076868.186913595] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076869.195028744] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076870.289367674] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076871.288099751] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076872.286718705] [controller_server]: Passing new path to controller.
+[controller_server-9] [WARN] [1798076872.677125210] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 31.2500 Hz.
+[controller_server-9] [WARN] [1798076872.923859445] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 31.2500 Hz.
+[controller_server-9] [INFO] [1798076873.427968383] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076874.427341892] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076875.427442078] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076876.528688843] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076877.527399525] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076878.527713723] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076879.627384569] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076880.627713608] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076881.638909786] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076882.627427439] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076883.729612740] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076884.727425188] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076885.727394035] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076886.727390468] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076887.830092705] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1798076888.127435181] [controller_server]: Reached the goal!
+[bt_navigator-12] [INFO] [1798076888.154942043] [bt_navigator]: Goal succeeded
+[webots_controller_TurtleBot3Burger-5] [WARN] [1798076888.665992650] [diffdrive_controller]: Velocity command timed out. Braking.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[bt_navigator-12] [INFO] [1798076889.416585696] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-12] [INFO] [1798076889.416942990] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-12] [INFO] [1798076889.417290285] [bt_navigator]: Deactivating
+[bt_navigator-12] [INFO] [1798076889.417547579] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-12] [INFO] [1798076889.443003923] [bt_navigator]: Cleaning up
+[lifecycle_manager-8] [INFO] [1798076889.417396911] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-8] [INFO] [1798076889.417712580] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-8] [INFO] [1798076889.417834790] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[rviz2-13] [INFO] [1798076889.417563829] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1798076889.417602538] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-6] [INFO] [1798076889.417817706] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-6] [INFO] [1798076889.418016666] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-6] [INFO] [1798076889.418302502] [map_server]: Deactivating
+[map_server-6] [INFO] [1798076889.418380753] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-6] [INFO] [1798076889.429700767] [map_server]: Cleaning up
+[map_server-6] [INFO] [1798076889.430172229] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-6] [INFO] [1798076889.528925788] [map_server]: Destroying
+[controller_server-9] [INFO] [1798076889.418403128] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-9] [INFO] [1798076889.418578088] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-9] [INFO] [1798076889.418674255] [controller_server]: Deactivating
+[controller_server-9] [INFO] [1798076889.418728089] [controller_server]: Deactivating controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-9] [INFO] [1798076889.418851882] [local_costmap.local_costmap]: Deactivating
+[amcl-7] [INFO] [1798076889.418588963] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-7] [INFO] [1798076889.419327928] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-7] [INFO] [1798076889.419574055] [amcl]: Deactivating
+[amcl-7] [INFO] [1798076889.419647305] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[amcl-7] [INFO] [1798076889.436938288] [amcl]: Cleaning up
+[amcl-7] [INFO] [1798076889.463271389] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[static_transform_publisher-3] [INFO] [1798076889.419006133] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[webots_controller_TurtleBot3Burger-5] malloc(): invalid next size (unsorted)
+[lifecycle_manager-16] [INFO] [1798076889.420115934] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-16] [INFO] [1798076889.420175602] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[behavior_server-11] [INFO] [1798076889.420711315] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-11] [INFO] [1798076889.420880316] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-11] [INFO] [1798076889.420960233] [behavior_server]: Deactivating
+[behavior_server-11] [INFO] [1798076889.421218027] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[behavior_server-11] [INFO] [1798076889.440942530] [behavior_server]: Cleaning up
+[behavior_server-11] [INFO] [1798076889.448593680] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[planner_server-10] [INFO] [1798076889.422853791] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-10] [INFO] [1798076889.422950084] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-10] [INFO] [1798076889.423064085] [planner_server]: Deactivating
+[planner_server-10] [INFO] [1798076889.423129335] [global_costmap.global_costmap]: Deactivating
+[webots_controller_ground_truth_supervisor-4] [INFO] [1798076889.424940309] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[webots_tcp_client-1] Traceback (most recent call last):
+[webots_tcp_client-1]   File "/opt/ros/jazzy/share/webots_ros2_driver/scripts/webots_tcp_client.py", line 82, in <module>
+[webots_tcp_client-1]     data = tcp_socket.recv(1024)
+[webots_tcp_client-1]            ^^^^^^^^^^^^^^^^^^^^^
+[webots_tcp_client-1] KeyboardInterrupt
+[ERROR] [webots_tcp_client-1]: process has died [pid 2493, exit code -2, cmd 'python3 /opt/ros/jazzy/share/webots_ros2_driver/scripts/webots_tcp_client.py --port=1234 --batch --mode=realtime tmpin4m0jfy_world_with_URDF_robot.wbt'].
+[behavior_server-11] [INFO] [1798076889.630449829] [behavior_server]: Destroying
+[controller_server-9] [INFO] [1798076889.655176375] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1798076889.673226697] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[controller_server-9] [INFO] [1798076889.674468541] [controller_server]: Cleaning up
+[controller_server-9] [INFO] [1798076889.674596584] [controller_server]: Cleaning up controller: FollowPath of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-9] [INFO] [1798076889.675413049] [local_costmap.local_costmap]: Cleaning up
+[amcl-7] [INFO] [1798076889.675846595] [amcl]: Destroying
+[lifecycle_manager-16] [INFO] [1798076889.725461397] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[controller_server-9] [INFO] [1798076889.790006994] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[bt_navigator-12] [INFO] [1798076889.793940362] [bt_navigator]: Completed Cleaning up
+[bt_navigator-12] [INFO] [1798076889.793989570] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-12] [INFO] [1798076889.801091423] [bt_navigator]: Destroying
+[webots_controller_ground_truth_supervisor-4] [INFO] [1798076889.824035454] [ground_truth_supervisor]: Controller successfully disconnected from robot in Webots simulation.
+[planner_server-10] [INFO] [1798076889.828326491] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1798076889.828407450] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[webots_controller_TurtleBot3Burger-5] [ros2run]: Aborted
+[planner_server-10] [INFO] [1798076889.839080334] [planner_server]: Cleaning up
+[planner_server-10] [INFO] [1798076889.847416530] [global_costmap.global_costmap]: Cleaning up
+[planner_server-10] [INFO] [1798076889.858144873] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1798076889.858461126] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1798076889.882849502] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-10] [INFO] [1798076889.888817387] [global_costmap.global_costmap]: Destroying
+[planner_server-10] [INFO] [1798076889.918240640] [planner_server]: Destroying
+[ERROR] [webots_controller_TurtleBot3Burger-5]: process has died [pid 2497, exit code 250, cmd '/opt/ros/jazzy/share/webots_ros2_driver/scripts/webots-controller --robot-name=TurtleBot3Burger --protocol=tcp --ip-address=host.docker.internal --port=1234 ros2 --ros-args -r /diffdrive_controller/cmd_vel:=/cmd_vel -r /diffdrive_controller/odom:=/odom -p robot_description:=/opt/ros/jazzy/share/webots_ros2_turtlebot/resource/turtlebot_webots.urdf -p use_sim_time:=true -p set_robot_state_publisher:=True --params-file /opt/ros/jazzy/share/webots_ros2_turtlebot/resource/ros2control.yml'].
+[ERROR] [rviz2-13]: process has died [pid 2505, exit code -11, cmd '/opt/ros/jazzy/lib/rviz2/rviz2 -d /home/nocha/practices_ws/install/practice_06_nav2/share/practice_06_nav2/rviz/config.rviz --ros-args -r __node:=rviz2 --params-file /tmp/launch_params_6qvjrnlx'].
+[INFO] [static_transform_publisher-3]: process has finished cleanly [pid 2495]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 2494]
+[INFO] [map_server-6]: process has finished cleanly [pid 2498]
+[INFO] [behavior_server-11]: process has finished cleanly [pid 2503]
+[INFO] [lifecycle_manager-8]: process has finished cleanly [pid 2500]
+[INFO] [lifecycle_manager-16]: process has finished cleanly [pid 2736]
+[controller_server-9] [INFO] [1798076890.813660271] [local_costmap.local_costmap]: Destroying
+[controller_server-9] [INFO] [1798076890.830013578] [controller_server]: Destroying
+[INFO] [bt_navigator-12]: process has finished cleanly [pid 2504]
+[INFO] [webots_controller_ground_truth_supervisor-4]: process has finished cleanly [pid 2496]
+[INFO] [planner_server-10]: process has finished cleanly [pid 2502]
+[INFO] [amcl-7]: process has finished cleanly [pid 2499]
+[INFO] [controller_server-9]: process has finished cleanly [pid 2501]

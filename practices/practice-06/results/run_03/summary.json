@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "reason": "action finished",
+  "action_succeeded": true,
+  "duration": 104.768,
+  "goal_times": [
+    10.528,
+    20.448,
+    30.72,
+    38.464,
+    62.431999999999995,
+    69.344,
+    84.768,
+    92.672,
+    101.66400000000002
+  ],
+  "goals_reached": 9,
+  "collision_samples": 0,
+  "collisions": false,
+  "final_distance": 0.3145088307113672,
+  "final_in_radius": true,
+  "telemetry_ok": true,
+  "max_sample_gap": 0.03200000000001069,
+  "sample_count": 3274,
+  "action_status": 4,
+  "error_code": 0,
+  "start_time": 4.32,
+  "end_time": 109.088,
+  "time_limit": 200.0,
+  "goal_radius": 0.35
+}

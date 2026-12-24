@@ -1,0 +1,33 @@
+[INFO] [1798076453.113874403] [route_runner]: Waiting for Webots and Nav2...
+[INFO] [1798076461.931083522] [route_runner]: Sent 9 goals in one NavigateThroughPoses action
+{
+  "success": true,
+  "reason": "action finished",
+  "action_succeeded": true,
+  "duration": 97.72800000000001,
+  "goal_times": [
+    10.304,
+    20.32,
+    30.560000000000002,
+    37.536,
+    61.216,
+    67.71199999999999,
+    83.03999999999999,
+    89.024,
+    97.28
+  ],
+  "goals_reached": 9,
+  "collision_samples": 0,
+  "collisions": false,
+  "final_distance": 0.31912480677080535,
+  "final_in_radius": true,
+  "telemetry_ok": true,
+  "max_sample_gap": 0.03200000000001069,
+  "sample_count": 3055,
+  "action_status": 4,
+  "error_code": 0,
+  "start_time": 4.32,
+  "end_time": 102.048,
+  "time_limit": 200.0,
+  "goal_radius": 0.35
+}
